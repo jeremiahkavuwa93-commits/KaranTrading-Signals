@@ -1,90 +1,95 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071326"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon-192.png">
-<title>KaranTrading Signals</title><style>
-:root{--bg:#071326;--p:#101f35;--p2:#162943;--t:#edf4ff;--m:#8da4c2;--a:#4d8dff;--g:#26d69a;--r:#ff657a;--y:#ffc65c;--b:#233a59}
-body.light{--bg:#edf3fa;--p:#fff;--p2:#e7eef8;--t:#17263d;--m:#60728b;--b:#d3dfed}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font-family:Arial}
-button,select,textarea{font:inherit;cursor:pointer}
-#intro{position:fixed;inset:0;background:#061326;z-index:99;display:grid;place-items:center;text-align:center;color:#fff}
-#intro span{color:#4d8dff}.side{width:240px;background:var(--p);border-right:1px solid var(--b);padding:20px 14px;position:fixed;inset:0 auto 0 0;z-index:10}
-.brand{font-size:21px;font-weight:800}.brand span{color:var(--a)}.tag{font-size:11px;color:var(--m);margin:4px 0 24px}
-.nav button{width:100%;text-align:left;padding:13px;border:0;border-radius:10px;background:transparent;color:var(--m);margin:3px 0}
-.nav button.on{background:var(--p2);color:var(--t);border-left:3px solid var(--a)}
-.main{margin-left:240px;padding:22px}.card{background:var(--p);border:1px solid var(--b);border-radius:14px;padding:17px;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.lab{font-size:11px;color:var(--m)}.stat{font-size:24px;font-weight:800;margin-top:8px}
-.small{font-size:12px}.muted{color:var(--m)}.good{color:var(--g)}.bad{color:var(--r)}.warn{color:var(--y)}
-.btn{border:1px solid var(--b);background:var(--p2);color:var(--t);padding:11px;border-radius:9px;width:100%;margin:4px 0}
-.pri{background:var(--a);color:#fff}.page{display:none}.page.on{display:block}
-.pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
-.pairs button{background:var(--p2);border:1px solid var(--b);color:var(--t);border-radius:9px;padding:12px 5px}
-.pairs button.on{background:var(--a);color:#fff}.chart{height:560px;border-radius:12px;overflow:hidden}
-select,textarea{background:var(--p2);color:var(--t);border:1px solid var(--b);border-radius:8px;padding:11px;width:100%}
-textarea{min-height:90px}label{display:block;font-size:11px;color:var(--m);margin:12px 0 6px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sig{padding:15px;background:var(--p2);border-radius:11px;margin:10px 0;line-height:1.7}
-.badge{padding:4px 9px;border-radius:20px;font-size:11px;font-weight:900;color:#000}
-.bw{background:var(--y)}.bgb{background:#69f0ae}.bsb{background:#00ff88;box-shadow:0 0 10px #00ff88}
-.bgs{background:#ff8a80}.bss{background:#ff1744;color:#fff;box-shadow:0 0 10px #ff1744}
-#menu{display:none;width:auto}
-@media(max-width:750px){.side{display:none}.side.open{display:block}.main{margin:0;padding:16px 12px}#menu{display:inline-block}.grid{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}.pairs{grid-template-columns:1fr 1fr}}
-</style></head><body>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon-192.png"><title>KaranTrading Signals</title>
+<style>body{margin:0;background:#071326;color:#edf4ff;font-family:Arial}button,select,textarea{font:inherit}
+#intro{position:fixed;inset:0;background:#061326;display:grid;place-items:center;z-index:9;text-align:center}
+#intro span,.brand span{color:#4d8dff}.wrap{max-width:900px;margin:auto;padding:14px}
+.card{background:#101f35;border:1px solid #233a59;border-radius:14px;padding:16px;margin:12px 0}
+.nav,.pairs,.row,.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid{grid-template-columns:repeat(4,1fr)}
+button{background:#162943;color:#edf4ff;border:1px solid #233a59;border-radius:9px;padding:12px;width:100%}
+button.on,.pri{background:#4d8dff;color:#fff}.page{display:none}.page.on{display:block}
+.small{font-size:12px;color:#8da4c2}.good{color:#26d69a}.bad{color:#ff657a}.stat{font-size:22px;font-weight:800}
+select,textarea{width:100%;padding:11px;background:#162943;color:#fff;border:1px solid #233a59;border-radius:8px}
+.sig{background:#162943;border-radius:11px;padding:15px;margin:10px 0;line-height:1.7}
+.badge{padding:4px 9px;border-radius:20px;font-weight:900;font-size:11px;color:#000}.bw{background:#ffc65c}
+.bgb{background:#69f0ae}.bsb{background:#00ff88;box-shadow:0 0 10px #00ff88}.bgs{background:#ff8a80}
+.bss{background:#ff1744;color:#fff;box-shadow:0 0 10px #ff1744}.chart{height:520px}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}}</style></head><body>
 <div id="intro"><div><h1>KARAN<span>TRADING</span></h1><p>SIGNALS PRO</p></div></div>
-<aside class="side" id="side"><div class="brand">KARAN<span>TRADING</span></div><div class="tag">SIGNALS PRO WORKSPACE</div>
-<nav class="nav" id="nav">
-<button class="on" data-p="dash">◈ Dashboard</button><button data-p="signals">⚡ Signal Provider</button>
-<button data-p="markets">▥ Markets & Charts</button><button data-p="journal">▤ Journal</button>
-<button data-p="learn">▣ Learning Centre</button></nav>
-<button class="btn" id="theme">☼ Change Theme</button><button class="btn" id="sound">🔊 SOUND ON</button>
-<p class="small muted">1 Gold · 2 EURUSD · 3 GBPUSD · 4 GBPJPY<br>5 USDJPY · 6 USDKES · 7 BTC · 8 ETH</p></aside>
-<main class="main">
-<div style="display:flex;gap:10px;align-items:center"><button class="btn" id="menu">☰</button>
-<div style="flex:1"><h1 id="title" style="margin:0">Dashboard</h1><p class="small muted" id="today"></p></div>
-<button class="btn" style="width:auto" id="voice">◖ Voice</button></div>
+<div class="wrap"><h1 class="brand">KARAN<span>TRADING</span></h1><p class="small" id="today"></p>
+<div class="nav" id="nav"><button class="on" data-p="dash">◈ Dashboard</button>
+<button data-p="signals">⚡ Signal Provider</button><button data-p="markets">▥ Markets & Charts</button>
+<button data-p="journal">▤ Journal</button></div>
+<button id="sound" style="margin-top:8px">🔊 SOUND ON</button>
 
 <section class="page on" id="dash"><div class="grid">
-<div class="card"><div class="lab">STATUS</div><div class="stat good">ONLINE</div></div>
-<div class="card"><div class="lab">MARKETS</div><div class="stat">8</div></div>
-<div class="card"><div class="lab">SIGNALS FOUND</div><div class="stat" id="count">0</div></div>
-<div class="card"><div class="lab">LAST SCAN</div><div class="stat" id="last" style="font-size:17px">READY</div></div></div>
+<div class="card">STATUS<div class="stat good">ONLINE</div></div><div class="card">MARKETS<div class="stat">8</div></div>
+<div class="card">SIGNALS<div class="stat" id="count">0</div></div><div class="card">LAST SCAN<div class="stat" id="last">READY</div></div></div>
 <div class="card"><h2 id="ctitle"></h2><div class="pairs" id="pairs1"></div><div class="chart" id="chart1"></div></div>
-<div class="card"><h2>Latest Signals</h2><div id="dashSig"><p class="muted small">Open Signal Provider and scan.</p></div></div></section>
+<div class="card"><h2>Latest Signals</h2><div id="dashSig">Scan first.</div></div></section>
 
-<section class="page" id="signals"><div class="card"><h2>⚡ Signal Provider <span class="small muted" id="status">READY</span></h2>
-<p class="small muted">EMA20/50, price vs EMA20, RSI, MACD, higher timeframe. 🟡 WAIT 0-3/5 · GOOD 4/5 · STRONG 5/5. TP/SL from ATR.</p>
-<div class="row"><div><label>Timeframe</label><select id="tf"><option>5m</option><option selected>15m</option><option>30m</option><option>1h</option></select></div>
-<div><label>Minimum</label><select id="min"><option value="4" selected>Good: 4+</option><option value="5">Strong only: 5</option></select></div></div>
-<div class="row"><button class="btn pri" id="scan">SCAN ALL 8 MARKETS</button><button class="btn" id="auto">▶ START AUTO-SCAN</button>
-<button class="btn" id="notify">🔔 ENABLE ALERTS</button><button class="btn" id="copy">COPY SIGNALS</button></div>
-<p class="small muted" id="autoText">Auto-scan OFF. When ON: every 5 minutes.</p>
-<div id="results"><p class="muted small">Tap SCAN ALL 8 MARKETS</p></div>
-<p class="small muted">Possible signal only, not a guarantee. Confirm chart, manage risk.</p></div></section>
+<section class="page" id="signals"><div class="card"><h2>⚡ Signal Provider <span class="small" id="status">READY</span></h2>
+<p class="small">EMA, RSI, MACD, higher timeframe. 🟡 WAIT 0-3/5 · GOOD 4/5 · STRONG 5/5 · TP/SL ATR</p>
+<div class="row"><select id="tf"><option>5m</option><option selected>15m</option><option>30m</option><option>1h</option></select>
+<select id="min"><option value="4">Good: 4+</option><option value="5">Strong only: 5</option></select></div>
+<div class="row" style="margin-top:8px"><button class="pri" id="scan">SCAN ALL 8 MARKETS</button>
+<button id="auto">▶ START AUTO-SCAN</button><button id="notify">🔔 ENABLE ALERTS</button>
+<button id="copy">COPY SIGNALS</button></div><p class="small" id="autoText">Auto-scan OFF</p>
+<div id="results">Tap SCAN ALL 8 MARKETS</div><p class="small">Not a guarantee. Confirm chart, manage risk.</p></div></section>
 
 <section class="page" id="markets"><div class="card"><h2>Markets & Charts</h2>
 <div class="pairs" id="pairs2"></div><div class="chart" id="chart2"></div></div></section>
 
 <section class="page" id="journal"><div class="card"><h2>Trade Journal</h2>
-<textarea id="jtext" placeholder="e.g. 1 Gold BUY 15m entry... result..."></textarea>
-<button class="btn pri" id="jsave">Save Entry</button><div id="jlist"></div></div></section>
-
-<section class="page" id="learn"><div class="card"><h2>Learning Centre</h2>
-<div class="sig"><b>Strategy</b><p class="small muted">Trade only GOOD/STRONG when trend, momentum and higher timeframe agree. WAIT protects capital.</p></div>
-<div class="sig"><b>EMA / RSI / MACD / ATR</b><p class="small muted">EMA trend, RSI momentum, MACD confirmation, ATR for TP/SL.</p></div></div></section>
-<footer class="small muted" style="text-align:center">KaranTrading Signals · Biquote · TradingView</footer></main>
-
+<textarea id="jtext" placeholder="Trade taken... result..."></textarea>
+<button class="pri" id="jsave">Save Entry</button><div id="jlist"></div></div>
+<div class="card"><h2>Learning Centre</h2><p class="small">Trade only GOOD/STRONG. WAIT protects capital. EMA trend, RSI momentum, MACD confirmation, ATR TP/SL.</p></div></section>
+<p class="small" style="text-align:center">KaranTrading Signals · Biquote · TradingView</p></div>
 <script>
-const $=id=>document.getElementById(id);
+const $=i=>document.getElementById(i);
 const M=[[1,"XAU/USD Gold","XAUUSD","OANDA:XAUUSD"],[2,"EUR/USD","EURUSD","FX:EURUSD"],[3,"GBP/USD","GBPUSD","FX:GBPUSD"],[4,"GBP/JPY","GBPJPY","FX:GBPJPY"],[5,"USD/JPY","USDJPY","FX:USDJPY"],[6,"USD/KES","USDKES","FX:USDKES"],[7,"BTC/USD","BTCUSD","BITSTAMP:BTCUSD"],[8,"ETH/USD","ETHUSD","COINBASE:ETHUSD"]];
-let sel="XAUUSD",soundOn=true,scanning=false,autoT=null,scanT=null,latest="",seen={};
-$("today").textContent=new Date().toLocaleString();
-setTimeout(()=>$("intro").style.display="none",1400);
+let sel="XAUUSD",soundOn=true,busy=false,autoT=null,scanT=null,latest="",seen={};
+$("today").textContent=new Date().toLocaleString();setTimeout(()=>$("intro").remove(),1400);
 const fmt=v=>v>=1000?v.toFixed(2):v>=10?v.toFixed(3):v.toFixed(5);
-let AC;function unlock(){try{AC=AC||new(window.AudioContext||webkitAudioContext)();AC.resume()}catch(e){}}
-addEventListener("pointerdown",unlock);
-function tone(f,d=.14,delay=0){if(!soundOn||!AC)return;let t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}
-function scanSound(){stopSound();let n=[520,660,780,660],i=0;tone(n[0]);scanT=setInterval(()=>tone(n[++i%4]),420)}
-function stopSound(){clearInterval(scanT)}
-$("sound").onclick=()=>{soundOn=!soundOn;$("sound").textContent=soundOn?"🔊 SOUND ON":"🔇 SOUND OFF";if(!soundOn)stopSound()};
-document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("on"));$(b.dataset.p).classList.add("on");
-document.querySelectorAll("#nav button").forEach(x=>x
+let AC;addEventListener("pointerdown",()=>{try{AC=AC||new(window.AudioContext||webkitAudioContext)();AC.resume()}catch(e){}});
+function tone(f,d=.14,dl=0){if(!soundOn||!AC)return;let t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}
+$("sound").onclick=()=>{soundOn=!soundOn;$("sound").textContent=soundOn?"🔊 SOUND ON":"🔇 SOUND OFF";if(!soundOn)clearInterval(scanT)};
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".page").forEach(p=>p.classList.remove("on"));$(b.dataset.p).classList.add("on");document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x==b));if(b.dataset.p=="dash")chart("chart1");if(b.dataset.p=="markets")chart("chart2")});
+function pairs(){let h=M.map(m=>`<button data-s="${m[2]}" class="${sel==m[2]?"on":""}">${m[0]}. ${m[1]}</button>`).join("");$("pairs1").innerHTML=h;$("pairs2").innerHTML=h;document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{sel=b.dataset.s;pairs();chart("chart1");chart("chart2")})}
+function chart(id){let m=M.find(x=>x[2]==sel);$("ctitle").textContent=m[0]+". "+m[1]+" Chart";$(id).innerHTML="";let s=document.createElement("script");s.async=true;s.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";s.innerHTML=JSON.stringify({autosize:true,symbol:m[3],interval:"15",timezone:"Africa/Nairobi",theme:"dark",style:"1",locale:"en"});$(id).appendChild(s)}
+pairs();chart("chart1");
+function ema(a,p){let v=a.slice(0,p).reduce((x,y)=>x+y,0)/p,k=2/(p+1);for(let i=p;i<a.length;i++)v=a[i]*k+v*(1-k);return v}
+function rsi(a){let g=0,l=0;for(let i=a.length-14;i<a.length;i++){let d=a[i]-a[i-1];d>0?g+=d:l-=d}return l?100-100/(1+g/l):100}
+function macd(a){let s=[];for(let i=26;i<=a.length;i++)s.push(ema(a.slice(0,i),12)-ema(a.slice(0,i),26));return s.at(-1)-ema(s,9)}
+function atr(c){let t=[];for(let i=1;i<c.length;i++)t.push(Math.max(c[i].h-c[i].l,Math.abs(c[i].h-c[i-1].c),Math.abs(c[i].l-c[i-1].c)));return t.slice(-14).reduce((x,y)=>x+y,0)/14}
+async function candles(sym,tf){let r=await fetch(`https://biquote.io/api/${sym}/ohlc?interval=${tf}&limit=300`);if(!r.ok)throw Error(r.status);let d=await r.json(),raw=Array.isArray(d)?d:(d.bars||d.data||[]);let c=raw.filter(x=>x.isOpen!==true).map(x=>({h:+x.high,l:+x.low,c:+x.close})).filter(x=>x.c>0);if(c.length<60)throw Error("few candles");return c}
+function analyse(c,hc){let a=c.map(x=>x.c),price=a.at(-1),e20=ema(a,20),score=0,why=[];
+score+=e20>ema(a,50)?1:-1;why.push(e20>ema(a,50)?"EMA up":"EMA down");
+score+=price>e20?1:-1;why.push(price>e20?"Above EMA20":"Below EMA20");
+let r=rsi(a);score+=r>55&&r<75?1:r<45&&r>25?-1:0;why.push("RSI "+r.toFixed(1));
+let mc=macd(a);score+=mc>0?1:-1;why.push(mc>0?"MACD bullish":"MACD bearish");
+if(hc){let h=hc.map(x=>x.c),up=ema(h,20)>ema(h,50);score+=up?1:-1;why.push(up?"Higher TF up":"Higher TF down")}
+let abs=Math.abs(score),str=abs>=5?"STRONG":abs==4?"GOOD":"WAIT",min=+$("min").value;
+let dir=score>=min?"BUY":score<=-min?"SELL":"WAIT",buy=dir=="BUY",av=atr(c);
+return{dir,str,score,price,why,sl:buy?price-av:price+av,tp1:buy?price+av*1.5:price-av*1.5,tp2:buy?price+av*2.5:price-av*2.5}}
+async function scanAll(){if(busy)return;busy=true;let n=[520,660,780,660],i=0;tone(n[0]);scanT=setInterval(()=>tone(n[++i%4]),420);
+$("scan").textContent="🔊 SCANNING...";let html="",texts=[],found=0,tf=$("tf").value,htf={"5m":"15m","15m":"1h","30m":"1h","1h":"4h"}[tf];
+for(let m of M){$("status").textContent="SCANNING "+m[0]+"/8 "+m[1];
+try{let c=await candles(m[2],tf),hc=null;try{hc=await candles(m[2],htf)}catch(e){}let s=analyse(c,hc);
+if(s.dir=="WAIT")html+=`<div class="sig" style="border-left:4px solid #ffc65c"><b>${m[0]}. ${m[1]}</b><span style="float:right" class="badge bw">🟡 WAIT ${Math.abs(s.score)}/5</span><br><span class="small">Price ${fmt(s.price)} · ${s.why.join(" · ")}</span></div>`;
+else{found++;let bc=s.dir=="BUY"?(s.str=="STRONG"?"bsb":"bgb"):(s.str=="STRONG"?"bss":"bgs");
+html+=`<div class="sig"><b>${m[0]}. ${m[1]}</b><span class="${s.dir=="BUY"?"good":"bad"}" style="float:right;font-size:20px;font-weight:900">${s.dir=="BUY"?"🟢":"🔴"} ${s.dir}</span><br><span class="badge ${bc}">${s.str} ${Math.abs(s.score)}/5</span><br>Entry <b>${fmt(s.price)}</b><br>TP1 <b class="good">${fmt(s.tp1)}</b> TP2 <b class="good">${fmt(s.tp2)}</b><br>SL <b class="bad">${fmt(s.sl)}</b><br><span class="small">${s.why.join(" · ")}</span></div>`;
+texts.push(`${s.str} ${s.dir} ${m[1]} Entry ${fmt(s.price)} TP1 ${fmt(s.tp1)} SL ${fmt(s.sl)}`);
+if(!seen[m[2]+s.dir]){seen[m[2]+s.dir]=1;tone(880);tone(1320,.3,.2);if(navigator.vibrate)navigator.vibrate(200)}}
+}catch(e){html+=`<div class="sig"><b>${m[0]}. ${m[1]}</b><br><span class="small">Data unavailable</span></div>`}
+$("results").innerHTML=html}
+clearInterval(scanT);busy=false;$("scan").textContent="SCAN ALL 8 MARKETS";tone(660);tone(880,.2,.16);
+latest=texts.join("\n")||"No GOOD or STRONG signal. WAIT.";$("dashSig").innerHTML=html;$("count").textContent=found;
+$("last").textContent=new Date().toLocaleTimeString();$("status").textContent="UPDATED "+$("last").textContent}
+$("scan").onclick=scanAll;
+$("auto").onclick=()=>{if(autoT){clearInterval(autoT);autoT=null;$("auto").textContent="▶ START AUTO-SCAN";$("autoText").textContent="Auto-scan OFF"}else{scanAll();autoT=setInterval(scanAll,300000);$("auto").textContent="⏹ STOP AUTO-SCAN";$("autoText").textContent="Auto-scan ON every 5 minutes"}};
+$("copy").onclick=async()=>{await navigator.clipboard.writeText(latest||"Scan first");alert("Copied")};
+$("notify").onclick=async()=>{let p=await Notification.requestPermission();$("notify").textContent=p=="granted"?"🔔 ALERTS ON":"🔕 BLOCKED"};
+function journal(){let a=JSON.parse(localStorage.kt_journal||"[]");$("jlist").innerHTML=a.map((x,i)=>`<div class="sig"><span class="small">${x.d}</span><p>${x.t}</p><button data-d="${i}">Delete</button></div>`).join("");document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{a.splice(b.dataset.d,1);localStorage.kt_journal=JSON.stringify(a);journal()})}
+$("jsave").onclick=()=>{let t=$("jtext").value.trim();if(!t)return;let a=JSON.parse(localStorage.kt_journal||"[]");a.unshift({t,d:new Date().toLocaleString()});localStorage.kt_journal=JSON.stringify(a);$("jtext").value="";journal()};journal();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
