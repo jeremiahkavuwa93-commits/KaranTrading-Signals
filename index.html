@@ -1,103 +1,138 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Karan Plus Bot</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#071326">
-<link rel="icon" href="icon-192.png">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071326"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon-192.png">
+<title>KaranTrading Signals</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;width:100%;overflow-x:hidden}
-body{background:radial-gradient(circle at 50% 20%,#0a6b45,#02150f 75%);color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.45;padding:8px 8px 76px;min-height:100vh}
-.wrap{max-width:480px;margin:0 auto;width:100%}
-.card{background:rgba(4,40,28,.65);border:1px solid #00ff88;border-radius:16px;padding:16px 14px;margin:8px 0;width:100%}
-.page{display:none;width:100%}.page.active{display:block}
-h1{color:#00ff88;font-size:22px;margin:8px 0;letter-spacing:.5px}
-h2{font-size:17px;margin:4px 0 10px}
-p{margin:6px 0;font-size:14px}
-small{font-size:11px;opacity:.9}
-button{border:0;border-radius:12px;padding:13px 8px;font-weight:bold;width:100%;margin:5px 0;font-size:14px;white-space:nowrap;overflow:hidden}
-input{width:100%;padding:12px;margin:5px 0;border-radius:12px;border:1px solid #00ff88;background:#000;color:#fff;font-size:14px}
-.start{background:#00e676;color:#002211;font-size:16px}.stop{background:#ff1744;color:#fff}
-.row{display:flex;gap:6px;width:100%}.row button{flex:1;min-width:0;background:#073d2b;color:#d8ffe8;font-size:13px}.row .on{background:#00e676;color:#002211}
-.pair{display:grid;grid-template-columns:1fr 118px;align-items:center;gap:8px;padding:11px 2px;border-bottom:1px solid rgba(0,255,136,.35);width:100%}
-.pair span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
-.sig{text-align:right;font-weight:bold;font-size:14px;white-space:nowrap}
-.strong-buy{color:#00ff88;text-shadow:0 0 8px #00ff88}
-.good-buy{color:#69f0ae}
-.strong-sell{color:#ff1744;text-shadow:0 0 8px #ff1744}
-.good-sell{color:#ff8a80}
-.wait{color:#ffd740}
-.badge{display:inline-block;padding:2px 7px;border-radius:20px;font-size:10px;margin-top:3px;color:#000}
-.b-strong-buy{background:#00ff88}.b-good-buy{background:#69f0ae}
-.b-strong-sell{background:#ff1744;color:#fff}.b-good-sell{background:#ff8a80}
-.b-wait{background:#ffd740}
-.num{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#031f16;display:none;padding:6px 2px calc(6px + env(safe-area-inset-bottom));z-index:99;width:100%}
-.bottom span{flex:1;min-width:0;padding:6px 0;border-radius:10px;text-align:center;font-size:10px;line-height:1.2;white-space:nowrap;overflow:hidden}
-.bottom span b{font-size:19px;display:block;line-height:1.15}
-.bottom span.on{background:#00e676;color:#002211}
-.logo{width:92px;height:92px;border-radius:22px;display:block;margin:0 auto}
-#intro{position:fixed;inset:0;background:#02150f;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;text-align:center;padding:20px}
-.center{text-align:center}
+:root{--bg:#071326;--panel:#101f35;--panel2:#162943;--text:#edf4ff;--muted:#8da4c2;--accent:#4d8dff;--green:#26d69a;--red:#ff657a;--yellow:#ffc65c;--border:#233a59}
+body.light{--bg:#edf3fa;--panel:#fff;--panel2:#e7eef8;--text:#17263d;--muted:#60728b;--accent:#2769db;--border:#d3dfed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,select,textarea{font:inherit;cursor:pointer}
+.intro{position:fixed;inset:0;background:#061326;z-index:99;display:grid;place-items:center;text-align:center;transition:.6s;color:#fff}
+.intro.hide{opacity:0;pointer-events:none}.intro span{color:#4d8dff}
+.sidebar{width:240px;background:var(--panel);border-right:1px solid var(--border);padding:20px 14px;position:fixed;inset:0 auto 0 0;z-index:10;overflow:auto}
+.brand{font-size:21px;font-weight:800;margin:8px}.brand span{color:var(--accent)}.tagline{font-size:11px;color:var(--muted);margin:0 8px 24px}
+.nav button{width:100%;text-align:left;padding:13px;border:0;border-radius:10px;background:transparent;color:var(--muted);margin:3px 0}
+.nav button.active{background:var(--panel2);color:var(--text);border-left:3px solid var(--accent)}
+.main{margin-left:240px;padding:22px 24px 50px}.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:17px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.label{font-size:11px;color:var(--muted)}.stat{font-size:24px;font-weight:800;margin-top:8px}
+.small{font-size:12px}.muted{color:var(--muted)}.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--yellow)}
+.btn{border:1px solid var(--border);background:var(--panel2);color:var(--text);padding:11px;border-radius:9px;width:100%}
+.btn.primary{background:var(--accent);color:#fff}.page{display:none}.page.active{display:block}
+.pair-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.pair-button{background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:12px 5px}
+.pair-button.active{background:var(--accent);color:#fff}
+.chart-box{height:560px;min-height:520px;border-radius:12px;overflow:hidden;background:var(--panel)}
+.tradingview-widget-container{height:100%!important;width:100%!important}
+.tradingview-widget-container__widget{height:calc(100% - 32px)!important;width:100%!important}
+select,textarea{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:11px;width:100%}
+textarea{min-height:90px}label{display:block;font-size:11px;color:var(--muted);margin:12px 0 6px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.signal{padding:15px;background:var(--panel2);border-radius:11px;margin:10px 0;line-height:1.7}
+.pill{padding:5px 9px;border-radius:20px;background:var(--panel2);color:var(--muted);font-size:11px}
+.badge{padding:4px 9px;border-radius:20px;font-size:11px;font-weight:900;color:#000}
+.b-wait{background:var(--yellow)}.b-good-buy{background:#69f0ae}.b-strong-buy{background:#00ff88;box-shadow:0 0 10px #00ff88}
+.b-good-sell{background:#ff8a80}.b-strong-sell{background:#ff1744;color:#fff;box-shadow:0 0 10px #ff1744}
+.scan-line{height:3px;background:var(--border);overflow:hidden;margin:14px 0}.scan-line:after{content:"";display:block;width:30%;height:100%;background:var(--accent);animation:scan 1.2s linear infinite}
+@keyframes scan{from{transform:translateX(-120%)}to{transform:translateX(400%)}}.mobile-menu{display:none;width:auto}
+@media(max-width:750px){.sidebar{display:none}.sidebar.open{display:block}.main{margin:0;padding:16px 12px}.mobile-menu{display:inline-block}.grid{grid-template-columns:repeat(2,1fr)}.form-row{grid-template-columns:1fr}.pair-buttons{grid-template-columns:repeat(2,1fr)}}
 </style></head><body>
-<div class="wrap">
-
-<div id="intro"><img class="logo" src="icon-512.png"><h1>KARAN PLUS BOT</h1><p>Real Forex • Smart Signals</p><p>Loading...</p></div>
-
-<div id="authPage" class="page"><div class="card center">
-<img class="logo" src="icon-192.png"><h1 id="authTitle">Create Account</h1>
-<input id="uname" placeholder="Your name">
-<input id="uemail" placeholder="Email / Username">
-<input id="upass" type="password" placeholder="Password">
-<label id="termsCheck"><input type="checkbox" id="acceptTerms" style="width:auto"> I accept Terms</label>
-<button class="start" onclick="authAction()" id="authBtn">CREATE ACCOUNT</button><p id="authMsg"></p></div></div>
-
-<div id="homePage" class="page">
-<div class="card center"><img class="logo" src="icon-192.png">
-<h1>KARAN PLUS BOT</h1><div>● Online • Real Market • No OTC</div><p id="welcomeText"></p></div>
-<div class="card"><div class="row" id="expBox">
-<button data-m="1" class="on">1 MIN</button><button data-m="3">3 MIN</button><button data-m="5">5 MIN</button></div>
-<button class="start" id="startBtn" onclick="startBot()">▶ START BOT</button>
-<button class="stop" onclick="stopBot()">■ STOP BOT</button>
-<p id="statusText" class="center" style="font-weight:bold">Tap START BOT</p>
-<div class="row"><button id="soundBtn" onclick="toggleSound()">🔊 SOUND ON</button>
-<button onclick="scan()">SCAN NOW</button></div></div></div>
-
-<div id="signalsPage" class="page"><div class="card"><h2 class="center">📶 All Signals</h2><p id="sigTime" class="center"><small>Real market • Kraken + Binance</small></p><div id="signalBox"></div></div></div>
-<div id="scannerPage" class="page"><div class="card"><h2>📡 Market Scanner</h2><div id="pairsBox"></div></div></div>
-
-<div id="journalPage" class="page"><div class="card"><h2>📒 Journal</h2>
-<div class="row"><button onclick="res(1)">✅ WIN</button><button onclick="res(0)">❌ LOSS</button></div>
-<p id="journalText" class="center num">Wins 0 • Losses 0 • Accuracy 0%</p></div></div>
-
-<div id="profilePage" class="page"><div class="card center">
-<img class="logo" src="icon-192.png"><h2 id="profileName">Profile</h2><p id="profileEmail"></p>
-<p>Account: Free<br>Market: Real Forex<br>Bot: Karan Plus v3.5</p>
-<button class="stop" onclick="logout()">LOGOUT</button></div></div>
-
-<div id="settingsPage" class="page"><div class="card"><h2>⚙️ Settings</h2>
-<p id="setText">Expiry: 1 min • Sound: ON</p>
-<button onclick="toggleSound()">TOGGLE SOUND</button>
-<button onclick="w=l=0;saveJournal();resText()">RESET JOURNAL</button>
-<p>🟡 WAIT = 0-3/5, do not trade<br>🟢🔴 GOOD = 4/5<br>🟢🔴 STRONG = 5/5<br>Real market data from Kraken and Binance. No profit guaranteed, test on demo first.</p>
-<button class="stop" onclick="logout()">LOGOUT</button></div></div>
-
-</div>
-<div class="bottom" id="bottomBar">
-<span data-p="homePage" class="on" onclick="go('homePage',this)"><b>🏠</b>Home</span>
-<span onclick="go('signalsPage',this)"><b>📶</b>Signals</span>
-<span onclick="go('scannerPage',this)"><b>📡</b>Scanner</span>
-<span onclick="go('journalPage',this)"><b>📒</b>Journal</span>
-<span onclick="go('profilePage',this)"><b>👤</b>Profile</span>
-<span onclick="go('settingsPage',this)"><b>⚙️</b>Settings</span></div>
-
+<div class="intro" id="intro"><div><h1>KARAN<span>TRADING</span></h1><p class="small" style="color:#8da4c2;letter-spacing:2px">SIGNALS PRO</p></div></div>
+<aside class="sidebar" id="sidebar"><div class="brand">KARAN<span>TRADING</span></div><div class="tagline">SIGNALS PRO WORKSPACE</div>
+<nav class="nav">
+<button class="active" data-page="dashboard">◈ Dashboard</button>
+<button data-page="signals">⚡ Signal Provider</button>
+<button data-page="markets">▥ Markets & Charts</button>
+<button data-page="journal">▤ Journal</button>
+<button data-page="learning">▣ Learning Centre</button>
+</nav><br><button class="btn" id="themeBtn">☼ Change Theme</button>
+<button class="btn" id="soundBtn" style="margin-top:8px">🔊 SOUND ON</button>
+<p class="small muted">1 Gold · 2 EURUSD · 3 GBPUSD · 4 GBPJPY<br>5 USDJPY · 6 USDKES · 7 BTC · 8 ETH</p></aside>
+<main class="main">
+<div style="display:flex;gap:10px;align-items:center;margin-bottom:18px"><button class="btn mobile-menu" id="menuBtn">☰</button>
+<div style="flex:1"><h1 id="pageTitle" style="margin:0">Dashboard</h1><p class="small muted" id="todayText"></p></div>
+<button class="btn" style="width:auto" id="voiceBtn">◖ Voice</button></div>
+<section class="page active" id="dashboard">
+<div class="grid"><div class="card"><div class="label">STATUS</div><div class="stat good">ONLINE</div></div>
+<div class="card"><div class="label">MARKETS</div><div class="stat">8</div></div>
+<div class="card"><div class="label">SIGNALS FOUND</div><div class="stat" id="signalCount">0</div></div>
+<div class="card"><div class="label">LAST SCAN</div><div class="stat" style="font-size:17px" id="lastScan">READY</div></div></div>
+<div class="card"><h2 id="chartTitle">1. XAU/USD Gold Chart</h2><div class="pair-buttons" id="pairButtons"></div>
+<div class="chart-box"><div id="chart" style="height:100%"></div></div></div>
+<div class="card"><h2>Latest Signals</h2><div id="dashSignals"><p class="muted small">Open Signal Provider and scan live market.</p></div></div>
+</section>
+<section class="page" id="signals"><div class="card">
+<h2>⚡ Signal Provider <span class="pill" id="signalStatus">READY</span></h2>
+<p class="small muted"><b>Strategy:</b> Trend + Momentum. EMA20/50, price vs EMA20, RSI, MACD, higher timeframe trend. Score -5 to +5. 🟡 WAIT 0-3/5, GOOD 4/5, STRONG 5/5. TP/SL from ATR. Scanning sound plays continuously while scanning.</p>
+<div class="form-row"><div><label>Signal timeframe</label><select id="signalInterval"><option value="5m">5 minutes</option><option value="15m" selected>15 minutes</option><option value="30m">30 minutes</option><option value="1h">1 hour</option></select></div>
+<div><label>Minimum strength</label><select id="minScore"><option value="4" selected>Good: 4+</option><option value="5">Strong only: 5</option></select></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
+<button class="btn primary" id="scanBtn">SCAN ALL 8 MARKETS</button><button class="btn" id="autoBtn">▶ START AUTO-SCAN</button>
+<button class="btn" id="notifyBtn">🔔 ENABLE ALERTS</button><button class="btn" id="copyBtn">COPY SIGNALS</button></div>
+<p class="small muted" id="autoStatus">Auto-scan OFF. When ON: every 5 minutes, with scanning sound + alert on fresh BUY/SELL.</p>
+<div id="signalResults"><p class="muted small">Tap SCAN ALL 8 MARKETS</p></div>
+<p class="small muted">Possible signal only, not a guarantee. Confirm chart + news, manage risk.</p></div></section>
+<section class="page" id="markets"><div class="card"><h2>Markets & Charts</h2>
+<div class="pair-buttons" id="pairButtons2"></div>
+<div class="chart-box"><div id="chart2" style="height:100%"></div></div></div></section>
+<section class="page" id="journal"><div class="card"><h2>Trade Journal</h2>
+<label>Observation / trade taken</label><textarea id="journalText" placeholder="e.g. 1 Gold BUY 15m entry... result..."></textarea>
+<button class="btn primary" id="saveJournal" style="margin-top:10px">Save Entry</button><div id="journalEntries"></div></div></section>
+<section class="page" id="learning"><div class="card"><h2>Learning Centre</h2>
+<div class="signal"><b>Strategy</b><p class="small muted">Trade only when trend, momentum and higher timeframe agree. WAIT protects capital.</p></div>
+<div class="signal"><b>EMA / RSI / MACD / ATR</b><p class="small muted">EMA trend, RSI momentum, MACD confirmation, ATR volatility for TP/SL.</p></div>
+</div></section>
+<footer class="small muted" style="text-align:center">KaranTrading Signals · Live data by Biquote · Charts by TradingView</footer>
+</main>
 <script>
-var $=function(id){return document.getElementById(id)};
-var P=[["EUR/USD","EURUSD"],["GBP/USD","GBPUSD"],["USD/JPY","USDJPY"],["AUD/USD","AUDUSD"],["EUR/JPY","EURJPY"],["GBP/JPY","GBPJPY"],["XAU/USD","XAUUSD"],["BTC/USD","BTC"],["ETH/USD","ETH"]];
-var expiry=1,timer=null,sound=true,running=false,scanning=false;
-var w=+localStorage.getItem("karanWins")||0,l=+localStorage.getItem("karanLosses")||0;
-var user=null;try{user=JSON.parse(localStorage.getItem("karanUser")||"null")}catch(e){}
-setTimeout(function(){
- $("intro").style.display="none";
- if(localStorage.getItem("karanSession
+"use strict";const $=id=>document.getElementById(id);
+const MARKETS=[
+{n:1,name:"XAU/USD Gold",symbol:"XAUUSD",tv:"OANDA:XAUUSD"},
+{n:2,name:"EUR/USD",symbol:"EURUSD",tv:"FX:EURUSD"},
+{n:3,name:"GBP/USD",symbol:"GBPUSD",tv:"FX:GBPUSD"},
+{n:4,name:"GBP/JPY",symbol:"GBPJPY",tv:"FX:GBPJPY"},
+{n:5,name:"USD/JPY",symbol:"USDJPY",tv:"FX:USDJPY"},
+{n:6,name:"USD/KES",symbol:"USDKES",tv:"FX:USDKES"},
+{n:7,name:"BTC/USD",symbol:"BTCUSD",tv:"BITSTAMP:BTCUSD"},
+{n:8,name:"ETH/USD",symbol:"ETHUSD",tv:"COINBASE:ETHUSD"}];
+let selected="XAUUSD",autoTimer=null,lastKeys={},latestText="",soundOn=true,scanSoundTimer=null,scanning=false;
+$("todayText").textContent=new Date().toLocaleString();
+setTimeout(()=>$("intro").classList.add("hide"),1400);setTimeout(()=>$("intro").style.display="none",2100);
+const bySymbol=s=>MARKETS.find(m=>m.symbol===s)||MARKETS[0];
+const fmt=v=>!isFinite(v)?"—":v>=1000?v.toFixed(2):v>=10?v.toFixed(3):v.toFixed(5);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let audioCtx=null;
+function unlock(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume()}catch(e){}}
+document.addEventListener("pointerdown",unlock);
+function tone(freq,dur=0.12,delay=0,vol=0.05,type="sine"){
+if(!soundOn||!audioCtx)return;
+let t=audioCtx.currentTime+delay,o=audioCtx.createOscillator(),g=audioCtx.createGain();
+o.type=type;o.frequency.setValueAtTime(freq,t);
+g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.02);
+g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur+0.03);}
+function startScanningSound(){stopScanningSound();if(!soundOn)return;unlock();
+let notes=[520,660,780,660],i=0;tone(notes[0],0.14,0,0.045);
+scanSoundTimer=setInterval(()=>{i=(i+1)%notes.length;tone(notes[i],0.14,0,0.045)},420);}
+function stopScanningSound(){if(scanSoundTimer){clearInterval(scanSoundTimer);scanSoundTimer=null}}
+function successSound(){tone(660,0.15,0,0.06);tone(880,0.2,0.16,0.06);tone(1100,0.25,0.34,0.05)}
+function signalSound(){tone(880,0.15,0,0.07);tone(880,0.15,0.22,0.07);tone(1320,0.3,0.44,0.07)}
+function errorSound(){tone(260,0.25,0,0.05,"triangle")}
+$("soundBtn").onclick=()=>{soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🔊 SOUND ON":"🔇 SOUND OFF";if(!soundOn)stopScanningSound();else{unlock();successSound()}};
+function showPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));$(p).classList.add("active");
+document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));
+$("pageTitle").textContent={dashboard:"Dashboard",signals:"Signal Provider",markets:"Markets & Charts",journal:"Journal",learning:"Learning Centre"}[p];
+$("sidebar").classList.remove("open");if(p==="dashboard")loadChart("chart");if(p==="markets")loadChart("chart2")}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
+if(localStorage.getItem("kt_theme")==="light")document.body.classList.add("light");
+$("themeBtn").onclick=()=>{document.body.classList.toggle("light");localStorage.setItem("kt_theme",document.body.classList.contains("light")?"light":"dark");loadChart("chart");loadChart("chart2")};
+function renderPairs(){let h=MARKETS.map(m=>`<button class="pair-button ${selected===m.symbol?"active":""}" data-s="${m.symbol}">${m.n}. ${m.name}</button>`).join("");
+$("pairButtons").innerHTML=h;$("pairButtons2").innerHTML=h;
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{selected=b.dataset.s;renderPairs();loadChart("chart");loadChart("chart2")})}
+function loadChart(id){let m=bySymbol(selected);$("chartTitle").textContent=m.n+". "+m.name+" Chart";
+let box=$(id);if(!box)return;box.innerHTML='<p class="small muted" style="padding:16px">Loading '+m.name+' chart...</p>';
+let wrap=document.createElement("div");wrap.className="tradingview-widget-container";wrap.style.cssText="height:100%;width:100%";
+let widget=document.createElement("div");widget.className="tradingview-widget-container__widget";widget.style.cssText="height:calc(100% - 32px);width:100%";wrap.appendChild(widget);
+let credit=document.createElement("div");credit.style.cssText="height:32px;line-height:32px;text-align:center;font-size:11px";
+credit.innerHTML='<a href="https://www.tradingview.com/" target="_blank" rel="noopener" style="color:#8da4c2">Charts by TradingView
