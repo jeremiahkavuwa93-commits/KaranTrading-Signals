@@ -15,16 +15,23 @@ body{background:radial-gradient(circle at 50% 20%,#0a6b45,#02150f 75%);color:#ff
 h1{color:#00ff88;font-size:22px;margin:8px 0;letter-spacing:.5px}
 h2{font-size:17px;margin:4px 0 10px}
 p{margin:6px 0;font-size:14px}
-small{font-size:11px;opacity:.85}
+small{font-size:11px;opacity:.9}
 button{border:0;border-radius:12px;padding:13px 8px;font-weight:bold;width:100%;margin:5px 0;font-size:14px;white-space:nowrap;overflow:hidden}
 input{width:100%;padding:12px;margin:5px 0;border-radius:12px;border:1px solid #00ff88;background:#000;color:#fff;font-size:14px}
 .start{background:#00e676;color:#002211;font-size:16px}.stop{background:#ff1744;color:#fff}
 .row{display:flex;gap:6px;width:100%}.row button{flex:1;min-width:0;background:#073d2b;color:#d8ffe8;font-size:13px}.row .on{background:#00e676;color:#002211}
-.pair{display:grid;grid-template-columns:1fr 104px;align-items:center;gap:8px;padding:11px 2px;border-bottom:1px solid rgba(0,255,136,.35);width:100%}
+.pair{display:grid;grid-template-columns:1fr 118px;align-items:center;gap:8px;padding:11px 2px;border-bottom:1px solid rgba(0,255,136,.35);width:100%}
 .pair span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
-.buy{color:#00ff88;font-weight:bold;text-align:right;font-size:14px;white-space:nowrap}
-.sell{color:#ff6b6b;font-weight:bold;text-align:right;font-size:14px;white-space:nowrap}
-.wait{color:#ffd740;font-weight:bold;text-align:right;font-size:14px;white-space:nowrap}
+.sig{text-align:right;font-weight:bold;font-size:14px;white-space:nowrap}
+.strong-buy{color:#00ff88;text-shadow:0 0 8px #00ff88}
+.good-buy{color:#69f0ae}
+.strong-sell{color:#ff1744;text-shadow:0 0 8px #ff1744}
+.good-sell{color:#ff8a80}
+.wait{color:#ffd740}
+.badge{display:inline-block;padding:2px 7px;border-radius:20px;font-size:10px;margin-top:3px;color:#000}
+.b-strong-buy{background:#00ff88}.b-good-buy{background:#69f0ae}
+.b-strong-sell{background:#ff1744;color:#fff}.b-good-sell{background:#ff8a80}
+.b-wait{background:#ffd740}
 .num{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#031f16;display:none;padding:6px 2px calc(6px + env(safe-area-inset-bottom));z-index:99;width:100%}
 .bottom span{flex:1;min-width:0;padding:6px 0;border-radius:10px;text-align:center;font-size:10px;line-height:1.2;white-space:nowrap;overflow:hidden}
@@ -66,14 +73,14 @@ input{width:100%;padding:12px;margin:5px 0;border-radius:12px;border:1px solid #
 
 <div id="profilePage" class="page"><div class="card center">
 <img class="logo" src="icon-192.png"><h2 id="profileName">Profile</h2><p id="profileEmail"></p>
-<p>Account: Free<br>Market: Real Forex<br>Bot: Karan Plus v3.4</p>
+<p>Account: Free<br>Market: Real Forex<br>Bot: Karan Plus v3.5</p>
 <button class="stop" onclick="logout()">LOGOUT</button></div></div>
 
 <div id="settingsPage" class="page"><div class="card"><h2>⚙️ Settings</h2>
 <p id="setText">Expiry: 1 min • Sound: ON</p>
 <button onclick="toggleSound()">TOGGLE SOUND</button>
-<button onclick="w=l=0;resText()">RESET JOURNAL</button>
-<p>3/5 WEAK, 4/5 GOOD, 5/5 STRONG. Real market data from Kraken and Binance. No profit guaranteed, test on demo first.</p>
+<button onclick="w=l=0;saveJournal();resText()">RESET JOURNAL</button>
+<p>🟡 WAIT = 0-3/5, do not trade<br>🟢🔴 GOOD = 4/5<br>🟢🔴 STRONG = 5/5<br>Real market data from Kraken and Binance. No profit guaranteed, test on demo first.</p>
 <button class="stop" onclick="logout()">LOGOUT</button></div></div>
 
 </div>
@@ -88,109 +95,9 @@ input{width:100%;padding:12px;margin:5px 0;border-radius:12px;border:1px solid #
 <script>
 var $=function(id){return document.getElementById(id)};
 var P=[["EUR/USD","EURUSD"],["GBP/USD","GBPUSD"],["USD/JPY","USDJPY"],["AUD/USD","AUDUSD"],["EUR/JPY","EURJPY"],["GBP/JPY","GBPJPY"],["XAU/USD","XAUUSD"],["BTC/USD","BTC"],["ETH/USD","ETH"]];
-var expiry=1,timer=null,sound=true,w=0,l=0,running=false;
+var expiry=1,timer=null,sound=true,running=false,scanning=false;
+var w=+localStorage.getItem("karanWins")||0,l=+localStorage.getItem("karanLosses")||0;
 var user=null;try{user=JSON.parse(localStorage.getItem("karanUser")||"null")}catch(e){}
 setTimeout(function(){
  $("intro").style.display="none";
- if(localStorage.getItem("karanSession")&&user){enterApp()}
- else{$("authPage").classList.add("active");
-  if(user){$("authTitle").textContent="Welcome Back";$("authBtn").textContent="LOGIN";$("uname").style.display="none";$("termsCheck").style.display="none"}}
-},2000);
-function authAction(){
- var n=$("uname").value.trim(),e=$("uemail").value.trim(),p=$("upass").value.trim();
- if(!user){
-  if(!n||!e||!p){$("authMsg").textContent="Fill all fields";return}
-  if(!$("acceptTerms").checked){$("authMsg").textContent="Accept Terms first";return}
-  user={name:n,email:e,pass:p};localStorage.setItem("karanUser",JSON.stringify(user));
- }else if(e!=user.email||p!=user.pass){$("authMsg").textContent="Wrong username or password";return}
- localStorage.setItem("karanSession","1");enterApp();
-}
-function enterApp(){
- $("authPage").classList.remove("active");$("bottomBar").style.display="flex";
- $("welcomeText").textContent="Welcome, "+user.name;
- $("profileName").textContent=user.name;$("profileEmail").textContent=user.email;
- go("homePage",document.querySelector("[data-p=homePage]"));
-}
-function logout(){localStorage.removeItem("karanSession");location.reload()}
-function go(id,el){
- var pages=document.querySelectorAll(".page");for(var i=0;i<pages.length;i++)pages[i].classList.remove("active");
- $(id).classList.add("active");window.scrollTo(0,0);
- var tabs=document.querySelectorAll(".bottom span");for(var i=0;i<tabs.length;i++)tabs[i].classList.remove("on");
- if(el)el.classList.add("on");
-}
-var expBtns=document.querySelectorAll("#expBox button");
-for(var i=0;i<expBtns.length;i++){expBtns[i].onclick=function(){
- for(var j=0;j<expBtns.length;j++)expBtns[j].className="";
- this.className="on";expiry=this.getAttribute("data-m");setText();
-}}
-function setText(){$("setText").textContent="Expiry: "+expiry+" min • Sound: "+(sound?"ON":"OFF")}
-function toggleSound(){sound=!sound;$("soundBtn").textContent=sound?"🔊 SOUND ON":"🔇 SOUND OFF";setText()}
-function speak(t){try{if(sound){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}}catch(e){}}
-function ema(a,p){var k=2/(p+1),e=a[0];for(var i=0;i<a.length;i++)e=a[i]*k+e*(1-k);return e}
-function rsi(a){var g=0,x=0;for(var i=a.length-14;i<a.length;i++){var d=a[i]-a[i-1];if(d>0)g+=d;else x-=d}return x?100-100/(1+g/x):100}
-function analyze(c){
- var price=c[c.length-1],s=0;
- s+=ema(c.slice(-40),9)>ema(c.slice(-60),21)?1:-1;
- var r=rsi(c);s+=r>55?1:(r<45?-1:0);
- s+=ema(c.slice(-40),12)>ema(c.slice(-60),26)?1:-1;
- s+=price>c[c.length-6]?1:-1;
- s+=price>ema(c,50)?1:-1;
- return{price:price,s:s,sig:s>=3?"BUY":(s<=-3?"SELL":"WAIT")};
-}
-async function getData(sym){
- if(sym=="BTC"||sym=="ETH"){
-  var r=await fetch("https://api.binance.com/api/v3/klines?symbol="+sym+"USDT&interval=1m&limit=100");
-  var j=await r.json();return j.map(function(x){return parseFloat(x[4])});
- }
- var rr=await fetch("https://api.kraken.com/0/public/OHLC?pair="+sym+"&interval=1");
- var jj=await rr.json();
- if(jj.error&&jj.error.length)throw new Error(jj.error[0]);
- var key=Object.keys(jj.result)[0];
- var c=jj.result[key].map(function(x){return parseFloat(x[4])});
- if(c.length<20)throw new Error("no data");
- return c.slice(-100);
-}
-function icon(sig){return sig=="BUY"?"🟢 BUY":(sig=="SELL"?"🔴 SELL":"🟡 WAIT")}
-function conf(s){var a=Math.abs(s);return a>=5?"STRONG":(a==4?"GOOD":(a==3?"WEAK":"WAIT"))}
-function rowHtml(name,a){
- return "<div class='pair'><span><b>"+name+"</b><br><small class='num'>"+(a.price?a.price.toFixed(5):"no data")+" • "+expiry+" min</small></span><span class='"+a.sig.toLowerCase()+"'>"+icon(a.sig)+"<br><small class='num'>"+conf(a.s)+" "+a.s+"/5</small></span></div>";
-}
-async function scan(){
- if(running)return;running=true;
- $("statusText").textContent="Scanning real market...";
- var box=$("pairsBox");box.innerHTML="";var results=[];
- for(var i=0;i<P.length;i++){
-  var name=P[i][0],sym=P[i][1];
-  var d=document.createElement("div");d.className="pair";
-  d.innerHTML="<span><b>"+name+"</b></span><span class='wait'>...</span>";box.appendChild(d);
-  try{
-   var a=analyze(await getData(sym));
-   d.outerHTML=rowHtml(name,a);
-   results.push({name:name,a:a});
-  }catch(e){
-   d.innerHTML="<span><b>"+name+"</b></span><span class='wait'>DATA WAIT</span>";
-   results.push({name:name,a:{price:0,s:0,sig:"WAIT"}});
-  }
- }
- results.sort(function(x,y){return Math.abs(y.a.s)-Math.abs(x.a.s)});
- var html="";
- for(var i=0;i<results.length;i++)html+=rowHtml(results[i].name,results[i].a);
- $("signalBox").innerHTML=html;
- $("sigTime").innerHTML="<small>Real market • Updated "+new Date().toLocaleTimeString()+"</small>";
- var top=results[0];
- if(top&&top.a.sig!="WAIT")speak(top.name+" "+top.a.sig);
- $("statusText").textContent="Last scan "+new Date().toLocaleTimeString();
- running=false;
-}
-function startBot(){
- $("startBtn").textContent="BOT RUNNING...";
- speak("Karan Plus Bot started");scan();
- clearInterval(timer);timer=setInterval(scan,30000);
-}
-function stopBot(){clearInterval(timer);$("startBtn").textContent="▶ START BOT";$("statusText").textContent="Bot stopped"}
-function resText(){$("journalText").textContent="Wins "+w+" • Losses "+l+" • Accuracy "+((w+l)?Math.round(w/(w+l)*100):0)+"%"}
-function res(x){if(x)w++;else l++;resText()}
-var html="";for(var i=0;i<P.length;i++)html+=rowHtml(P[i][0],{price:0,s:0,sig:"WAIT"});
-$("pairsBox").innerHTML=html;$("signalBox").innerHTML=html;
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
-</script></body></html>
+ if(localStorage.getItem("karanSession
