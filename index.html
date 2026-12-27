@@ -1,247 +1,196 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071326"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon-192.png">
-<title>KaranTrading Signals</title>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Karan Plus Bot</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#071326">
+<link rel="icon" href="icon-192.png">
 <style>
-:root{--bg:#071326;--panel:#101f35;--panel2:#162943;--text:#edf4ff;--muted:#8da4c2;--accent:#4d8dff;--green:#26d69a;--red:#ff657a;--yellow:#ffc65c;--border:#233a59}
-body.light{--bg:#edf3fa;--panel:#fff;--panel2:#e7eef8;--text:#17263d;--muted:#60728b;--accent:#2769db;--border:#d3dfed}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-button,select,textarea{font:inherit;cursor:pointer}
-.intro{position:fixed;inset:0;background:#061326;z-index:99;display:grid;place-items:center;text-align:center;transition:.6s;color:#fff}
-.intro.hide{opacity:0;pointer-events:none}.intro span{color:#4d8dff}
-.sidebar{width:240px;background:var(--panel);border-right:1px solid var(--border);padding:20px 14px;position:fixed;inset:0 auto 0 0;z-index:10;overflow:auto}
-.brand{font-size:21px;font-weight:800;margin:8px}.brand span{color:var(--accent)}.tagline{font-size:11px;color:var(--muted);margin:0 8px 24px}
-.nav button{width:100%;text-align:left;padding:13px;border:0;border-radius:10px;background:transparent;color:var(--muted);margin:3px 0}
-.nav button.active{background:var(--panel2);color:var(--text);border-left:3px solid var(--accent)}
-.main{margin-left:240px;padding:22px 24px 50px}.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:17px;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.label{font-size:11px;color:var(--muted)}.stat{font-size:24px;font-weight:800;margin-top:8px}
-.small{font-size:12px}.muted{color:var(--muted)}.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--yellow)}
-.btn{border:1px solid var(--border);background:var(--panel2);color:var(--text);padding:11px;border-radius:9px;width:100%}
-.btn.primary{background:var(--accent);color:#fff}.page{display:none}.page.active{display:block}
-.pair-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
-.pair-button{background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:12px 5px}
-.pair-button.active{background:var(--accent);color:#fff}
-.chart-box{height:560px;min-height:520px;border-radius:12px;overflow:hidden;background:var(--panel)}
-.tradingview-widget-container{height:100%!important;width:100%!important}
-.tradingview-widget-container__widget{height:calc(100% - 32px)!important;width:100%!important}
-select,textarea{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:11px;width:100%}
-textarea{min-height:90px}label{display:block;font-size:11px;color:var(--muted);margin:12px 0 6px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.signal{padding:15px;background:var(--panel2);border-radius:11px;margin:10px 0;line-height:1.7}
-.pill{padding:5px 9px;border-radius:20px;background:var(--panel2);color:var(--muted);font-size:11px}
-.scan-line{height:3px;background:var(--border);overflow:hidden;margin:14px 0}.scan-line:after{content:"";display:block;width:30%;height:100%;background:var(--accent);animation:scan 1.2s linear infinite}
-@keyframes scan{from{transform:translateX(-120%)}to{transform:translateX(400%)}}.mobile-menu{display:none;width:auto}
-@media(max-width:750px){.sidebar{display:none}.sidebar.open{display:block}.main{margin:0;padding:16px 12px}.mobile-menu{display:inline-block}.grid{grid-template-columns:repeat(2,1fr)}.form-row{grid-template-columns:1fr}.pair-buttons{grid-template-columns:repeat(2,1fr)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;overflow-x:hidden}
+body{background:radial-gradient(circle at 50% 20%,#0a6b45,#02150f 75%);color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.45;padding:8px 8px 76px;min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;width:100%}
+.card{background:rgba(4,40,28,.65);border:1px solid #00ff88;border-radius:16px;padding:16px 14px;margin:8px 0;width:100%}
+.page{display:none;width:100%}.page.active{display:block}
+h1{color:#00ff88;font-size:22px;margin:8px 0;letter-spacing:.5px}
+h2{font-size:17px;margin:4px 0 10px}
+p{margin:6px 0;font-size:14px}
+small{font-size:11px;opacity:.85}
+button{border:0;border-radius:12px;padding:13px 8px;font-weight:bold;width:100%;margin:5px 0;font-size:14px;white-space:nowrap;overflow:hidden}
+input{width:100%;padding:12px;margin:5px 0;border-radius:12px;border:1px solid #00ff88;background:#000;color:#fff;font-size:14px}
+.start{background:#00e676;color:#002211;font-size:16px}.stop{background:#ff1744;color:#fff}
+.row{display:flex;gap:6px;width:100%}.row button{flex:1;min-width:0;background:#073d2b;color:#d8ffe8;font-size:13px}.row .on{background:#00e676;color:#002211}
+.pair{display:grid;grid-template-columns:1fr 104px;align-items:center;gap:8px;padding:11px 2px;border-bottom:1px solid rgba(0,255,136,.35);width:100%}
+.pair span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.buy{color:#00ff88;font-weight:bold;text-align:right;font-size:14px;white-space:nowrap}
+.sell{color:#ff6b6b;font-weight:bold;text-align:right;font-size:14px;white-space:nowrap}
+.wait{color:#ffd740;font-weight:bold;text-align:right;font-size:14px;white-space:nowrap}
+.num{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#031f16;display:none;padding:6px 2px calc(6px + env(safe-area-inset-bottom));z-index:99;width:100%}
+.bottom span{flex:1;min-width:0;padding:6px 0;border-radius:10px;text-align:center;font-size:10px;line-height:1.2;white-space:nowrap;overflow:hidden}
+.bottom span b{font-size:19px;display:block;line-height:1.15}
+.bottom span.on{background:#00e676;color:#002211}
+.logo{width:92px;height:92px;border-radius:22px;display:block;margin:0 auto}
+#intro{position:fixed;inset:0;background:#02150f;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;text-align:center;padding:20px}
+.center{text-align:center}
 </style></head><body>
-<div class="intro" id="intro"><div><h1>KARAN<span>TRADING</span></h1><p class="small" style="color:#8da4c2;letter-spacing:2px">SIGNALS PRO</p></div></div>
-<aside class="sidebar" id="sidebar"><div class="brand">KARAN<span>TRADING</span></div><div class="tagline">SIGNALS PRO WORKSPACE</div>
-<nav class="nav">
-<button class="active" data-page="dashboard">◈ Dashboard</button>
-<button data-page="signals">⚡ Signal Provider</button>
-<button data-page="markets">▥ Markets & Charts</button>
-<button data-page="journal">▤ Journal</button>
-<button data-page="learning">▣ Learning Centre</button>
-</nav><br><button class="btn" id="themeBtn">☼ Change Theme</button>
-<button class="btn" id="soundBtn" style="margin-top:8px">🔊 SOUND ON</button>
-<p class="small muted">1 Gold · 2 EURUSD · 3 GBPUSD · 4 GBPJPY<br>5 USDJPY · 6 USDKES · 7 BTC · 8 ETH</p></aside>
+<div class="wrap">
 
-<main class="main">
-<div style="display:flex;gap:10px;align-items:center;margin-bottom:18px"><button class="btn mobile-menu" id="menuBtn">☰</button>
-<div style="flex:1"><h1 id="pageTitle" style="margin:0">Dashboard</h1><p class="small muted" id="todayText"></p></div>
-<button class="btn" style="width:auto" id="voiceBtn">◖ Voice</button></div>
+<div id="intro"><img class="logo" src="icon-512.png"><h1>KARAN PLUS BOT</h1><p>Real Forex • Smart Signals</p><p>Loading...</p></div>
 
-<section class="page active" id="dashboard">
-<div class="grid"><div class="card"><div class="label">STATUS</div><div class="stat good">ONLINE</div></div>
-<div class="card"><div class="label">MARKETS</div><div class="stat">8</div></div>
-<div class="card"><div class="label">SIGNALS FOUND</div><div class="stat" id="signalCount">0</div></div>
-<div class="card"><div class="label">LAST SCAN</div><div class="stat" style="font-size:17px" id="lastScan">READY</div></div></div>
-<div class="card"><h2 id="chartTitle">1. XAU/USD Gold Chart</h2><div class="pair-buttons" id="pairButtons"></div>
-<div class="chart-box"><div id="chart" style="height:100%"></div></div></div>
-<div class="card"><h2>Latest Signals</h2><div id="dashSignals"><p class="muted small">Open Signal Provider and scan live market.</p></div></div>
-</section>
+<div id="authPage" class="page"><div class="card center">
+<img class="logo" src="icon-192.png"><h1 id="authTitle">Create Account</h1>
+<input id="uname" placeholder="Your name">
+<input id="uemail" placeholder="Email / Username">
+<input id="upass" type="password" placeholder="Password">
+<label id="termsCheck"><input type="checkbox" id="acceptTerms" style="width:auto"> I accept Terms</label>
+<button class="start" onclick="authAction()" id="authBtn">CREATE ACCOUNT</button><p id="authMsg"></p></div></div>
 
-<section class="page" id="signals"><div class="card">
-<h2>⚡ Signal Provider <span class="pill" id="signalStatus">READY</span></h2>
-<p class="small muted"><b>Strategy:</b> Trend + Momentum. EMA20/50, price vs EMA20, RSI, MACD, higher timeframe trend. Score -5 to +5. Strong agreement = BUY/SELL, else WAIT. TP/SL from ATR. Scanning sound plays continuously while scanning.</p>
-<div class="form-row"><div><label>Signal timeframe</label><select id="signalInterval"><option value="5m">5 minutes</option><option value="15m" selected>15 minutes</option><option value="30m">30 minutes</option><option value="1h">1 hour</option></select></div>
-<div><label>Minimum strength</label><select id="minScore"><option value="3">Normal: 3+</option><option value="4" selected>Strong: 4+</option><option value="5">Very strong: 5</option></select></div></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
-<button class="btn primary" id="scanBtn">SCAN ALL 8 MARKETS</button><button class="btn" id="autoBtn">▶ START AUTO-SCAN</button>
-<button class="btn" id="notifyBtn">🔔 ENABLE ALERTS</button><button class="btn" id="copyBtn">COPY SIGNALS</button></div>
-<p class="small muted" id="autoStatus">Auto-scan OFF. When ON: every 5 minutes, with scanning sound + alert on fresh BUY/SELL.</p>
-<div id="signalResults"><p class="muted small">Tap SCAN ALL 8 MARKETS</p></div>
-<p class="small muted">Possible signal only, not a guarantee. Confirm chart + news, manage risk.</p></div></section>
+<div id="homePage" class="page">
+<div class="card center"><img class="logo" src="icon-192.png">
+<h1>KARAN PLUS BOT</h1><div>● Online • Real Market • No OTC</div><p id="welcomeText"></p></div>
+<div class="card"><div class="row" id="expBox">
+<button data-m="1" class="on">1 MIN</button><button data-m="3">3 MIN</button><button data-m="5">5 MIN</button></div>
+<button class="start" id="startBtn" onclick="startBot()">▶ START BOT</button>
+<button class="stop" onclick="stopBot()">■ STOP BOT</button>
+<p id="statusText" class="center" style="font-weight:bold">Tap START BOT</p>
+<div class="row"><button id="soundBtn" onclick="toggleSound()">🔊 SOUND ON</button>
+<button onclick="scan()">SCAN NOW</button></div></div></div>
 
-<section class="page" id="markets"><div class="card"><h2>Markets & Charts</h2>
-<div class="pair-buttons" id="pairButtons2"></div>
-<div class="chart-box"><div id="chart2" style="height:100%"></div></div></div></section>
+<div id="signalsPage" class="page"><div class="card"><h2 class="center">📶 All Signals</h2><p id="sigTime" class="center"><small>Real market • Kraken + Binance</small></p><div id="signalBox"></div></div></div>
+<div id="scannerPage" class="page"><div class="card"><h2>📡 Market Scanner</h2><div id="pairsBox"></div></div></div>
 
-<section class="page" id="journal"><div class="card"><h2>Trade Journal</h2>
-<label>Observation / trade taken</label><textarea id="journalText" placeholder="e.g. 1 Gold BUY 15m entry... result..."></textarea>
-<button class="btn primary" id="saveJournal" style="margin-top:10px">Save Entry</button><div id="journalEntries"></div></div></section>
+<div id="journalPage" class="page"><div class="card"><h2>📒 Journal</h2>
+<div class="row"><button onclick="res(1)">✅ WIN</button><button onclick="res(0)">❌ LOSS</button></div>
+<p id="journalText" class="center num">Wins 0 • Losses 0 • Accuracy 0%</p></div></div>
 
-<section class="page" id="learning"><div class="card"><h2>Learning Centre</h2>
-<div class="signal"><b>Strategy</b><p class="small muted">Trade only when trend, momentum and higher timeframe agree. WAIT protects capital.</p></div>
-<div class="signal"><b>EMA / RSI / MACD / ATR</b><p class="small muted">EMA trend, RSI momentum, MACD confirmation, ATR volatility for TP/SL.</p></div>
-</div></section>
-<footer class="small muted" style="text-align:center">KaranTrading Signals · Live data by Biquote · Charts by TradingView</footer>
-</main>
+<div id="profilePage" class="page"><div class="card center">
+<img class="logo" src="icon-192.png"><h2 id="profileName">Profile</h2><p id="profileEmail"></p>
+<p>Account: Free<br>Market: Real Forex<br>Bot: Karan Plus v3.4</p>
+<button class="stop" onclick="logout()">LOGOUT</button></div></div>
+
+<div id="settingsPage" class="page"><div class="card"><h2>⚙️ Settings</h2>
+<p id="setText">Expiry: 1 min • Sound: ON</p>
+<button onclick="toggleSound()">TOGGLE SOUND</button>
+<button onclick="w=l=0;resText()">RESET JOURNAL</button>
+<p>3/5 WEAK, 4/5 GOOD, 5/5 STRONG. Real market data from Kraken and Binance. No profit guaranteed, test on demo first.</p>
+<button class="stop" onclick="logout()">LOGOUT</button></div></div>
+
+</div>
+<div class="bottom" id="bottomBar">
+<span data-p="homePage" class="on" onclick="go('homePage',this)"><b>🏠</b>Home</span>
+<span onclick="go('signalsPage',this)"><b>📶</b>Signals</span>
+<span onclick="go('scannerPage',this)"><b>📡</b>Scanner</span>
+<span onclick="go('journalPage',this)"><b>📒</b>Journal</span>
+<span onclick="go('profilePage',this)"><b>👤</b>Profile</span>
+<span onclick="go('settingsPage',this)"><b>⚙️</b>Settings</span></div>
 
 <script>
-"use strict";const $=id=>document.getElementById(id);
-const MARKETS=[
-{n:1,name:"XAU/USD Gold",symbol:"XAUUSD",tv:"OANDA:XAUUSD"},
-{n:2,name:"EUR/USD",symbol:"EURUSD",tv:"FX:EURUSD"},
-{n:3,name:"GBP/USD",symbol:"GBPUSD",tv:"FX:GBPUSD"},
-{n:4,name:"GBP/JPY",symbol:"GBPJPY",tv:"FX:GBPJPY"},
-{n:5,name:"USD/JPY",symbol:"USDJPY",tv:"FX:USDJPY"},
-{n:6,name:"USD/KES",symbol:"USDKES",tv:"FX:USDKES"},
-{n:7,name:"BTC/USD",symbol:"BTCUSD",tv:"BITSTAMP:BTCUSD"},
-{n:8,name:"ETH/USD",symbol:"ETHUSD",tv:"COINBASE:ETHUSD"}];
-let selected="XAUUSD",autoTimer=null,lastKeys={},latestText="",soundOn=true,scanSoundTimer=null,scanning=false;
-$("todayText").textContent=new Date().toLocaleString();
-setTimeout(()=>$("intro").classList.add("hide"),1400);setTimeout(()=>$("intro").style.display="none",2100);
-const bySymbol=s=>MARKETS.find(m=>m.symbol===s)||MARKETS[0];
-const fmt=v=>!isFinite(v)?"—":v>=1000?v.toFixed(2):v>=10?v.toFixed(3):v.toFixed(5);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-/* SOUND ENGINE */
-let audioCtx=null;
-function unlock(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume()}catch(e){}}
-document.addEventListener("pointerdown",unlock);
-function tone(freq,dur=0.12,delay=0,vol=0.05,type="sine"){
-if(!soundOn||!audioCtx)return;
-let t=audioCtx.currentTime+delay,o=audioCtx.createOscillator(),g=audioCtx.createGain();
-o.type=type;o.frequency.setValueAtTime(freq,t);
-g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.02);
-g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur+0.03);
+var $=function(id){return document.getElementById(id)};
+var P=[["EUR/USD","EURUSD"],["GBP/USD","GBPUSD"],["USD/JPY","USDJPY"],["AUD/USD","AUDUSD"],["EUR/JPY","EURJPY"],["GBP/JPY","GBPJPY"],["XAU/USD","XAUUSD"],["BTC/USD","BTC"],["ETH/USD","ETH"]];
+var expiry=1,timer=null,sound=true,w=0,l=0,running=false;
+var user=null;try{user=JSON.parse(localStorage.getItem("karanUser")||"null")}catch(e){}
+setTimeout(function(){
+ $("intro").style.display="none";
+ if(localStorage.getItem("karanSession")&&user){enterApp()}
+ else{$("authPage").classList.add("active");
+  if(user){$("authTitle").textContent="Welcome Back";$("authBtn").textContent="LOGIN";$("uname").style.display="none";$("termsCheck").style.display="none"}}
+},2000);
+function authAction(){
+ var n=$("uname").value.trim(),e=$("uemail").value.trim(),p=$("upass").value.trim();
+ if(!user){
+  if(!n||!e||!p){$("authMsg").textContent="Fill all fields";return}
+  if(!$("acceptTerms").checked){$("authMsg").textContent="Accept Terms first";return}
+  user={name:n,email:e,pass:p};localStorage.setItem("karanUser",JSON.stringify(user));
+ }else if(e!=user.email||p!=user.pass){$("authMsg").textContent="Wrong username or password";return}
+ localStorage.setItem("karanSession","1");enterApp();
 }
-function startScanningSound(){
-stopScanningSound();if(!soundOn)return;unlock();
-let notes=[520,660,780,660],i=0;
-tone(notes[0],0.14,0,0.045);
-scanSoundTimer=setInterval(()=>{i=(i+1)%notes.length;tone(notes[i],0.14,0,0.045)},420);
+function enterApp(){
+ $("authPage").classList.remove("active");$("bottomBar").style.display="flex";
+ $("welcomeText").textContent="Welcome, "+user.name;
+ $("profileName").textContent=user.name;$("profileEmail").textContent=user.email;
+ go("homePage",document.querySelector("[data-p=homePage]"));
 }
-function stopScanningSound(){if(scanSoundTimer){clearInterval(scanSoundTimer);scanSoundTimer=null}}
-function successSound(){tone(660,0.15,0,0.06);tone(880,0.2,0.16,0.06);tone(1100,0.25,0.34,0.05)}
-function signalSound(){tone(880,0.15,0,0.07);tone(880,0.15,0.22,0.07);tone(1320,0.3,0.44,0.07)}
-function errorSound(){tone(260,0.25,0,0.05,"triangle")}
-$("soundBtn").onclick=()=>{soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🔊 SOUND ON":"🔇 SOUND OFF";if(!soundOn)stopScanningSound();else{unlock();successSound()}};
-
-/* NAVIGATION */
-function showPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));$(p).classList.add("active");
-document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));
-$("pageTitle").textContent={dashboard:"Dashboard",signals:"Signal Provider",markets:"Markets & Charts",journal:"Journal",learning:"Learning Centre"}[p];
-$("sidebar").classList.remove("open");if(p==="dashboard")loadChart("chart");if(p==="markets")loadChart("chart2")}
-document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
-if(localStorage.getItem("kt_theme")==="light")document.body.classList.add("light");
-$("themeBtn").onclick=()=>{document.body.classList.toggle("light");localStorage.setItem("kt_theme",document.body.classList.contains("light")?"light":"dark");loadChart("chart");loadChart("chart2")};
-
-/* CHARTS 1-8 */
-function renderPairs(){let h=MARKETS.map(m=>`<button class="pair-button ${selected===m.symbol?"active":""}" data-s="${m.symbol}">${m.n}. ${m.name}</button>`).join("");
-$("pairButtons").innerHTML=h;$("pairButtons2").innerHTML=h;
-document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{selected=b.dataset.s;renderPairs();loadChart("chart");loadChart("chart2")})}
-function loadChart(id){let m=bySymbol(selected);$("chartTitle").textContent=m.n+". "+m.name+" Chart";
-let box=$(id);if(!box)return;box.innerHTML='<p class="small muted" style="padding:16px">Loading '+m.name+' chart...</p>';
-let wrap=document.createElement("div");wrap.className="tradingview-widget-container";wrap.style.cssText="height:100%;width:100%";
-let widget=document.createElement("div");widget.className="tradingview-widget-container__widget";widget.style.cssText="height:calc(100% - 32px);width:100%";wrap.appendChild(widget);
-let credit=document.createElement("div");credit.style.cssText="height:32px;line-height:32px;text-align:center;font-size:11px";
-credit.innerHTML='<a href="https://www.tradingview.com/" target="_blank" rel="noopener" style="color:#8da4c2">Charts by TradingView</a>';wrap.appendChild(credit);
-let s=document.createElement("script");s.type="text/javascript";s.async=true;
-s.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
-s.innerHTML=JSON.stringify({autosize:true,symbol:m.tv,interval:"15",timezone:"Africa/Nairobi",theme:document.body.classList.contains("light")?"light":"dark",style:"1",locale:"en",allow_symbol_change:true,hide_side_toolbar:false,withdateranges:true,show_popup_button:true,support_host:"https://www.tradingview.com"});
-wrap.appendChild(s);box.innerHTML="";box.appendChild(wrap)}
-renderPairs();loadChart("chart");
-
-/* INDICATORS */
-function ema(a,p){let v=a.slice(0,p).reduce((x,y)=>x+y,0)/p,k=2/(p+1);for(let i=p;i<a.length;i++)v=a[i]*k+v*(1-k);return v}
-function rsi(a){let g=0,l=0;for(let i=1;i<=14;i++){let d=a[i]-a[i-1];d>0?g+=d:l-=d}let ag=g/14,al=l/14;
-for(let i=15;i<a.length;i++){let d=a[i]-a[i-1];ag=(ag*13+Math.max(d,0))/14;al=(al*13+Math.max(-d,0))/14}return al===0?100:100-100/(1+ag/al)}
-function macd(a){let f=a.slice(0,12).reduce((x,y)=>x+y,0)/12,s=a.slice(0,26).reduce((x,y)=>x+y,0)/26,ser=[];
-for(let i=26;i<a.length;i++){f=a[i]*2/13+f*11/13;s=a[i]*2/27+s*25/27;ser.push(f-s)}
-let sig=ser.slice(0,9).reduce((x,y)=>x+y,0)/9;for(let i=9;i<ser.length;i++)sig=ser[i]*.2+sig*.8;return{line:ser.at(-1),signal:sig,hist:ser.at(-1)-sig}}
-function atr(c){let tr=[];for(let i=1;i<c.length;i++)tr.push(Math.max(c[i].high-c[i].low,Math.abs(c[i].high-c[i-1].close),Math.abs(c[i].low-c[i-1].close)));
-let v=tr.slice(0,14).reduce((x,y)=>x+y,0)/14;for(let i=14;i<tr.length;i++)v=(v*13+tr[i])/14;return v}
-
-/* LIVE DATA - FIXED bars */
-async function getCandles(sym,intv){
-let r=await fetch(`https://biquote.io/api/${encodeURIComponent(sym)}/ohlc?interval=${intv}&limit=300`,{cache:"no-store"});
-if(!r.ok)throw new Error("HTTP "+r.status);
-let d=await r.json();
-let raw=Array.isArray(d)?d:(d.bars||d.candles||d.data||d.ohlc||d.result||[]);
-let c=raw.filter(x=>x&&x.isOpen!==true).map(x=>({
-time:Date.parse(x.openTime||x.startTime||x.time||x.timestamp||x.date)||+(x.openTime??x.time??x.timestamp),
-open:+x.open,high:+x.high,low:+x.low,close:+x.close,volume:+(x.volume||0)}))
-.filter(x=>[x.open,x.high,x.low,x.close].every(Number.isFinite)&&x.close>0)
-.sort((a,b)=>a.time-b.time);
-if(c.length<60)throw new Error("Only "+c.length+" completed candles");
-return c;
+function logout(){localStorage.removeItem("karanSession");location.reload()}
+function go(id,el){
+ var pages=document.querySelectorAll(".page");for(var i=0;i<pages.length;i++)pages[i].classList.remove("active");
+ $(id).classList.add("active");window.scrollTo(0,0);
+ var tabs=document.querySelectorAll(".bottom span");for(var i=0;i<tabs.length;i++)tabs[i].classList.remove("on");
+ if(el)el.classList.add("on");
 }
-function higherTF(tf){return{"5m":"15m","15m":"1h","30m":"1h","1h":"4h"}[tf]||"1h"}
-
-/* STRATEGY */
-function analyse(c,htfCandles){let closes=c.map(x=>x.close),close=closes.at(-1),e20=ema(closes,20),e50=ema(closes,50),rv=rsi(closes),mc=macd(closes),av=atr(c),score=0,reasons=[];
-if(e20>e50){score++;reasons.push("EMA trend up")}else{score--;reasons.push("EMA trend down")}
-if(close>e20){score++;reasons.push("Price above EMA20")}else{score--;reasons.push("Price below EMA20")}
-if(rv>55&&rv<75){score++;reasons.push("RSI bullish "+rv.toFixed(1))}else if(rv<45&&rv>25){score--;reasons.push("RSI bearish "+rv.toFixed(1))}else reasons.push("RSI neutral/extreme "+rv.toFixed(1));
-if(mc.line>mc.signal&&mc.hist>0){score++;reasons.push("MACD bullish")}else if(mc.line<mc.signal&&mc.hist<0){score--;reasons.push("MACD bearish")}else reasons.push("MACD mixed");
-if(htfCandles){let hc=htfCandles.map(x=>x.close);if(ema(hc,20)>ema(hc,50)){score++;reasons.push("Higher TF trend up")}else{score--;reasons.push("Higher TF trend down")}}
-let dir="WAIT",min=+$("minScore").value;if(score>=min)dir="BUY";if(score<=-min)dir="SELL";let buy=dir==="BUY";
-return{dir,score,close,rv,reasons,sl:buy?close-av:close+av,tp1:buy?close+av*1.5:close-av*1.5,tp2:buy?close+av*2.5:close-av*2.5}}
-
-function alertSignal(m,s){let key=m.symbol+s.dir+$("signalInterval").value,now=Date.now();
-if(lastKeys[key]&&now-lastKeys[key]<900000)return;lastKeys[key]=now;signalSound();
-if(navigator.vibrate)navigator.vibrate([200,100,200]);
-if("Notification"in window&&Notification.permission==="granted")new Notification(s.dir+" "+m.n+". "+m.name,{body:`Entry ${fmt(s.close)} TP1 ${fmt(s.tp1)} SL ${fmt(s.sl)}`,icon:"./icon-192.png",tag:key})}
-$("notifyBtn").onclick=async()=>{unlock();if(!("Notification"in window))return alert("Sound/vibration only on this browser");
-let p=await Notification.requestPermission();$("notifyBtn").textContent=p==="granted"?"🔔 ALERTS ON":"🔕 ALERTS BLOCKED";
-if(p==="granted")new Notification("KaranTrading Signals",{body:"Alerts are ON",icon:"./icon-192.png"})};
-
-/* SCANNER WITH CONTINUOUS SOUND */
-async function scanAll(){
-if(scanning)return;scanning=true;unlock();startScanningSound();
-$("scanBtn").textContent="🔊 SCANNING... TAP SOUND TO MUTE";
-$("signalStatus").textContent="SCANNING LIVE MARKET";
-$("signalResults").innerHTML='<div class="scan-line"></div><p class="small muted">Scanning pairs 1-8...</p>';
-let html="",texts=[],found=0,errors=0,tf=$("signalInterval").value,htf=higherTF(tf);
-try{
-for(let m of MARKETS){
-$("signalStatus").textContent="SCANNING "+m.n+"/8 "+m.name;
-try{
-let candles=await getCandles(m.symbol,tf);
-let htfCandles=null;try{htfCandles=await getCandles(m.symbol,htf)}catch(e){}
-let s=analyse(candles,htfCandles);
-if(s.dir==="WAIT")html+=`<div class="signal"><b>${m.n}. ${m.name}</b><span class="warn" style="float:right;font-weight:900">WAIT</span><br><span class="small muted">Live price ${fmt(s.close)} · Score ${s.score}/5 · RSI ${s.rv.toFixed(1)}<br>${s.reasons.join(" · ")}</span></div>`;
-else{found++;html+=`<div class="signal" style="border-left:4px solid var(--${s.dir==="BUY"?"green":"red"})"><b>${m.n}. ${m.name}</b><span class="${s.dir==="BUY"?"good":"bad"}" style="float:right;font-size:20px;font-weight:900">${s.dir}</span><br>Entry: <b>${fmt(s.close)}</b><br>TP1: <b class="good">${fmt(s.tp1)}</b> &nbsp; TP2: <b class="good">${fmt(s.tp2)}</b><br>SL: <b class="bad">${fmt(s.sl)}</b><br><span class="small muted">Strength ${Math.abs(s.score)}/5 · ${tf} + ${htf} filter · ${new Date().toLocaleTimeString()}<br>${s.reasons.join(" · ")}</span></div>`;
-texts.push(`${s.dir} ${m.n}. ${m.name} ${tf}\nEntry ${fmt(s.close)}\nTP1 ${fmt(s.tp1)} TP2 ${fmt(s.tp2)}\nSL ${fmt(s.sl)}`);alertSignal(m,s)}
-}catch(e){errors++;html+=`<div class="signal"><b>${m.n}. ${m.name}</b><br><span class="small muted">Live data unavailable: ${esc(e.message)}</span></div>`}
-$("signalResults").innerHTML=html;
+var expBtns=document.querySelectorAll("#expBox button");
+for(var i=0;i<expBtns.length;i++){expBtns[i].onclick=function(){
+ for(var j=0;j<expBtns.length;j++)expBtns[j].className="";
+ this.className="on";expiry=this.getAttribute("data-m");setText();
+}}
+function setText(){$("setText").textContent="Expiry: "+expiry+" min • Sound: "+(sound?"ON":"OFF")}
+function toggleSound(){sound=!sound;$("soundBtn").textContent=sound?"🔊 SOUND ON":"🔇 SOUND OFF";setText()}
+function speak(t){try{if(sound){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}}catch(e){}}
+function ema(a,p){var k=2/(p+1),e=a[0];for(var i=0;i<a.length;i++)e=a[i]*k+e*(1-k);return e}
+function rsi(a){var g=0,x=0;for(var i=a.length-14;i<a.length;i++){var d=a[i]-a[i-1];if(d>0)g+=d;else x-=d}return x?100-100/(1+g/x):100}
+function analyze(c){
+ var price=c[c.length-1],s=0;
+ s+=ema(c.slice(-40),9)>ema(c.slice(-60),21)?1:-1;
+ var r=rsi(c);s+=r>55?1:(r<45?-1:0);
+ s+=ema(c.slice(-40),12)>ema(c.slice(-60),26)?1:-1;
+ s+=price>c[c.length-6]?1:-1;
+ s+=price>ema(c,50)?1:-1;
+ return{price:price,s:s,sig:s>=3?"BUY":(s<=-3?"SELL":"WAIT")};
 }
-}finally{
-stopScanningSound();scanning=false;$("scanBtn").textContent="SCAN ALL 8 MARKETS";
-if(found>0)signalSound();else if(errors===8)errorSound();else successSound();
+async function getData(sym){
+ if(sym=="BTC"||sym=="ETH"){
+  var r=await fetch("https://api.binance.com/api/v3/klines?symbol="+sym+"USDT&interval=1m&limit=100");
+  var j=await r.json();return j.map(function(x){return parseFloat(x[4])});
+ }
+ var rr=await fetch("https://api.kraken.com/0/public/OHLC?pair="+sym+"&interval=1");
+ var jj=await rr.json();
+ if(jj.error&&jj.error.length)throw new Error(jj.error[0]);
+ var key=Object.keys(jj.result)[0];
+ var c=jj.result[key].map(function(x){return parseFloat(x[4])});
+ if(c.length<20)throw new Error("no data");
+ return c.slice(-100);
 }
-latestText=texts.join("\n\n")||"No strong signal now. WAIT.";
-$("dashSignals").innerHTML=html;$("signalCount").textContent=found;
-$("lastScan").textContent=new Date().toLocaleTimeString();
-$("signalStatus").textContent="UPDATED "+new Date().toLocaleTimeString();
+function icon(sig){return sig=="BUY"?"🟢 BUY":(sig=="SELL"?"🔴 SELL":"🟡 WAIT")}
+function conf(s){var a=Math.abs(s);return a>=5?"STRONG":(a==4?"GOOD":(a==3?"WEAK":"WAIT"))}
+function rowHtml(name,a){
+ return "<div class='pair'><span><b>"+name+"</b><br><small class='num'>"+(a.price?a.price.toFixed(5):"no data")+" • "+expiry+" min</small></span><span class='"+a.sig.toLowerCase()+"'>"+icon(a.sig)+"<br><small class='num'>"+conf(a.s)+" "+a.s+"/5</small></span></div>";
 }
-$("scanBtn").onclick=scanAll;
-$("autoBtn").onclick=()=>{unlock();
-if(autoTimer){clearInterval(autoTimer);autoTimer=null;stopScanningSound();$("autoBtn").textContent="▶ START AUTO-SCAN";$("autoStatus").textContent="Auto-scan OFF"}
-else{scanAll();autoTimer=setInterval(scanAll,300000);$("autoBtn").textContent="⏹ STOP AUTO-SCAN";$("autoStatus").textContent="Auto-scan ON every 5 minutes with scanning sound. Keep app open."}};
-$("copyBtn").onclick=async()=>{await navigator.clipboard.writeText(latestText||"Scan first");alert("Signals copied")};
-$("voiceBtn").onclick=()=>{if(!("speechSynthesis"in window))return alert("Voice not supported");speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(latestText||"Open Signal Provider and scan"))};
-
-/* JOURNAL */
-function renderJournal(){let a=[];try{a=JSON.parse(localStorage.getItem("kt_journal")||"[]")}catch(e){}
-$("journalEntries").innerHTML=a.map((x,i)=>`<div class="signal"><span class="small muted">${esc(x.date)}</span><p class="small">${esc(x.text)}</p><button class="btn" data-del="${i}">Delete</button></div>`).join("");
-document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{a.splice(+b.dataset.del,1);localStorage.setItem("kt_journal",JSON.stringify(a));renderJournal()})}
-$("saveJournal").onclick=()=>{let t=$("journalText").value.trim();if(!t)return alert("Write something first");
-let a=JSON.parse(localStorage.getItem("kt_journal")||"[]");a.unshift({text:t,date:new Date().toLocaleString()});
-localStorage.setItem("kt_journal",JSON.stringify(a));$("journalText").value="";renderJournal()};renderJournal();
-if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+async function scan(){
+ if(running)return;running=true;
+ $("statusText").textContent="Scanning real market...";
+ var box=$("pairsBox");box.innerHTML="";var results=[];
+ for(var i=0;i<P.length;i++){
+  var name=P[i][0],sym=P[i][1];
+  var d=document.createElement("div");d.className="pair";
+  d.innerHTML="<span><b>"+name+"</b></span><span class='wait'>...</span>";box.appendChild(d);
+  try{
+   var a=analyze(await getData(sym));
+   d.outerHTML=rowHtml(name,a);
+   results.push({name:name,a:a});
+  }catch(e){
+   d.innerHTML="<span><b>"+name+"</b></span><span class='wait'>DATA WAIT</span>";
+   results.push({name:name,a:{price:0,s:0,sig:"WAIT"}});
+  }
+ }
+ results.sort(function(x,y){return Math.abs(y.a.s)-Math.abs(x.a.s)});
+ var html="";
+ for(var i=0;i<results.length;i++)html+=rowHtml(results[i].name,results[i].a);
+ $("signalBox").innerHTML=html;
+ $("sigTime").innerHTML="<small>Real market • Updated "+new Date().toLocaleTimeString()+"</small>";
+ var top=results[0];
+ if(top&&top.a.sig!="WAIT")speak(top.name+" "+top.a.sig);
+ $("statusText").textContent="Last scan "+new Date().toLocaleTimeString();
+ running=false;
+}
+function startBot(){
+ $("startBtn").textContent="BOT RUNNING...";
+ speak("Karan Plus Bot started");scan();
+ clearInterval(timer);timer=setInterval(scan,30000);
+}
+function stopBot(){clearInterval(timer);$("startBtn").textContent="▶ START BOT";$("statusText").textContent="Bot stopped"}
+function resText(){$("journalText").textContent="Wins "+w+" • Losses "+l+" • Accuracy "+((w+l)?Math.round(w/(w+l)*100):0)+"%"}
+function res(x){if(x)w++;else l++;resText()}
+var html="";for(var i=0;i<P.length;i++)html+=rowHtml(P[i][0],{price:0,s:0,sig:"WAIT"});
+$("pairsBox").innerHTML=html;$("signalBox").innerHTML=html;
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
 </script></body></html>
